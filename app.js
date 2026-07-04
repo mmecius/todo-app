@@ -1,8 +1,10 @@
 const STORAGE_KEY = 'todos';
+const DARK_MODE_KEY = 'darkMode';
 
 const taskInput = document.getElementById('taskInput');
 const addButton = document.getElementById('addButton');
 const taskList = document.getElementById('taskList');
+const darkModeToggle = document.getElementById('darkModeToggle');
 
 function getTasks() {
   const stored = localStorage.getItem(STORAGE_KEY);
@@ -11,6 +13,26 @@ function getTasks() {
 
 function saveTasks(tasks) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function isDarkMode() {
+  return localStorage.getItem(DARK_MODE_KEY) === 'true';
+}
+
+function toggleDarkMode() {
+  const enabled = !isDarkMode();
+  localStorage.setItem(DARK_MODE_KEY, enabled);
+  applyDarkMode(enabled);
+}
+
+function applyDarkMode(enabled) {
+  if (enabled) {
+    document.body.classList.add('dark-mode');
+    darkModeToggle.textContent = '☀️';
+  } else {
+    document.body.classList.remove('dark-mode');
+    darkModeToggle.textContent = '🌙';
+  }
 }
 
 function renderTasks() {
@@ -78,5 +100,7 @@ addButton.addEventListener('click', addTask);
 taskInput.addEventListener('keypress', (e) => {
   if (e.key === 'Enter') addTask();
 });
+darkModeToggle.addEventListener('click', toggleDarkMode);
 
+applyDarkMode(isDarkMode());
 renderTasks();

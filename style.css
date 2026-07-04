@@ -23,11 +23,32 @@ body {
   padding: 40px;
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
 h1 {
   color: #333;
-  margin-bottom: 30px;
   text-align: center;
   font-size: 28px;
+  margin: 0;
+  flex: 1;
+}
+
+.dark-mode-toggle {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  transition: transform 0.2s;
+}
+
+.dark-mode-toggle:hover {
+  transform: scale(1.1);
 }
 
 .input-group {
@@ -132,4 +153,60 @@ h1 {
   color: #999;
   padding: 40px 20px;
   font-size: 16px;
+}
+
+/* Dark mode */
+body.dark-mode {
+  background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+}
+
+body.dark-mode .container {
+  background: #2d2d44;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode h1 {
+  color: #e0e0e0;
+}
+
+body.dark-mode #taskInput {
+  background: #3d3d54;
+  border-color: #4d4d64;
+  color: #e0e0e0;
+}
+
+body.dark-mode #taskInput:focus {
+  border-color: #8892d4;
+}
+
+body.dark-mode #taskInput::placeholder {
+  color: #888;
+}
+
+body.dark-mode #addButton {
+  background: #5568d3;
+}
+
+body.dark-mode #addButton:hover {
+  background: #667eea;
+}
+
+body.dark-mode .task-item {
+  background: #3d3d54;
+}
+
+body.dark-mode .task-item:hover {
+  background: #4d4d64;
+}
+
+body.dark-mode .task-text {
+  color: #e0e0e0;
+}
+
+body.dark-mode .task-item.done .task-text {
+  color: #666;
+}
+
+body.dark-mode .empty-state {
+  color: #666;
 }
